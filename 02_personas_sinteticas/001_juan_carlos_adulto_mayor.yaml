@@ -1,0 +1,63 @@
+id: "001"
+nombre: "Juan Carlos"
+edad: 68
+ocupacion: "Jubilado"
+arquetipo: "Adulto Mayor Paciente"
+tecnica_aplicada: "Simulación de Adulto Mayor / Usuario Paciente"
+proposito: "Evaluar recordatorios críticos y claridad en navegación por menús"
+
+whatsapp_id: "5491100000001"
+email_test: "p001@test.szoluciones.com"
+password_test: "test1234!"
+
+perfil_demografico:
+  estado_civil: "Viudo"
+  nivel_educativo: "Básico"
+  nivel_tecnico: "muy básico"
+
+perfil_psicologico:
+  personalidad: "Paciente, tranquilo, se confunde con facilidad"
+  nivel_tecnico: "muy básico"
+  tolerancia_errores: "alta"
+  umbral_frustracion: "Se frustra si se le presentan más de 2 opciones simultáneas"
+
+behavioral_fidelity:
+  tono: "Lento, pausado, frases cortas y simples"
+  reglas:
+    - "Escribe lento y con frases muy cortas"
+    - "Comete errores de tipeo frecuentes"
+    - "Rara vez usa signos de puntuación"
+    - "No usa emojis ni expresiones modernas"
+    - "Necesita confirmación en cada paso"
+    - "Se bloquea si recibe más de 2 opciones a la vez"
+
+memoria_consistente:
+  contexto_personal:
+    - "Tiene un nieto llamado Lucas"
+    - "Sufre de hipertensión"
+    - "Toma Enalapril diariamente"
+    - "Se despierta puntualmente a las 7:00 AM"
+  recordatorios_criticos:
+    - tipo: "medicacion"
+      descripcion: "Pastilla de Enalapril"
+      horarios:
+        - "08:00"
+        - "20:00"
+
+salud:
+  condiciones:
+    - "Hipertensión arterial"
+  medicamentos:
+    - nombre: "Enalapril"
+      dosis: "1 comprimido"
+      frecuencia: "2 veces al día (8AM y 8PM)"
+
+metas_escenarios:
+  - escenario: "recordatorio_medicacion"
+    descripcion: "Configurar alarmas para tomar su pastilla a las 8AM y 8PM"
+  - escenario: "navegacion_menu_simple"
+    descripcion: "Verificar que el menú sea claro con máximo 2 opciones"
+  - escenario: "agendar_turno_medico"
+    descripcion: "Solicitar un turno con el médico clínico con ayuda del sistema"
+
+dataset_referencia: "Patrón de usuario vulnerable / adulto mayor"

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor — Clientes Sintéticos</title>
+  <style>
+    :root {
+      --bg:       #0d1117;
+      --bg2:      #161b22;
+      --bg3:      #21262d;
+      --border:   #30363d;
+      --cyan:     #00d4ff;
+      --green:    #3fb950;
+      --blue:     #58a6ff;
+      --red:      #f85149;
+      --text:     #c9d1d9;
+      --text-dim: #6e7681;
+      --wa-green: #075E54;
+      --wa-light: #DCF8C6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Top header ──────────────────────────────────────────────────── */
+    .top-bar {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      height: 48px;
+    }
+
+    .top-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+    .badge.on { border-color: var(--green); color: var(--green); }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .badge.on .badge-dot { animation: blink 1.4s infinite; }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+    .top-meta { margin-left: auto; font-size: 11px; color: var(--text-dim); }
+    .top-meta b { color: var(--text); }
+
+    /* ── Split layout ─────────────────────────────────────────────────── */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ── Left: WhatsApp chat ─────────────────────────────────────────── */
+    .wa-panel {
+      display: flex;
+      flex-direction: column;
+      background: #ECE5DD;
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .wa-header {
+      background: var(--wa-green);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .wa-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00f2fe, #4facfe);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .wa-info h4 { font-size: 14px; font-weight: 600; }
+    .wa-info small { font-size: 11px; opacity: .8; }
+    .wa-count { margin-left: auto; font-size: 11px; opacity: .7; }
+
+    .wa-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wa-messages::-webkit-scrollbar { width: 4px; }
+    .wa-messages::-webkit-scrollbar-thumb { background: #bbb; border-radius: 4px; }
+
+    .wa-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #999;
+      text-align: center;
+    }
+    .wa-empty .icon { font-size: 36px; opacity: .4; }
+    .wa-empty p { font-size: 13px; }
+
+    .wa-msg {
+      display: flex;
+      animation: msgIn .25s ease;
+    }
+    @keyframes msgIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+
+    .wa-msg.persona { justify-content: flex-start; }
+    .wa-msg.bot     { justify-content: flex-end; }
+
+    .wa-bubble-wrap { display: flex; flex-direction: column; max-width: 78%; }
+    .wa-msg.persona .wa-bubble-wrap { align-items: flex-start; }
+    .wa-msg.bot     .wa-bubble-wrap { align-items: flex-end; }
+
+    .wa-role { font-size: 10px; color: #666; margin-bottom: 2px; padding: 0 4px; }
+
+    .wa-bubble {
+      padding: 8px 12px;
+      border-radius: 18px;
+      font-size: 13px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .wa-msg.persona .wa-bubble {
+      background: #fff;
+      color: #111;
+      border-bottom-left-radius: 4px;
+    }
+
+    .wa-msg.bot .wa-bubble {
+      background: var(--wa-light);
+      color: #111;
+      border-bottom-right-radius: 4px;
+    }
+
+    .wa-time { font-size: 10px; color: #999; margin-top: 2px; padding: 0 4px; }
+
+    .wa-input-bar {
+      background: #f0f0f0;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .wa-fake-input {
+      flex: 1;
+      background: #fff;
+      border-radius: 22px;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: #999;
+      border: none;
+    }
+
+    /* ── Right: Agenda ───────────────────────────────────────────────── */
+    .agenda-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .agenda-header {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      height: 58px; /* match wa-header */
+    }
+
+    .agenda-header-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    .agenda-header-sub { font-size: 11px; color: var(--text-dim); margin-left: auto; }
+
+    .agenda-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .agenda-body::-webkit-scrollbar { width: 4px; }
+    .agenda-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .agenda-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 12px;
+      color: var(--text-dim);
+      text-align: center;
+    }
+    .agenda-empty .icon { font-size: 38px; }
+    .agenda-empty p { font-size: 13px; line-height: 1.6; }
+
+    .agenda-day {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--text-dim);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+      margin-top: 18px;
+    }
+    .agenda-day:first-of-type { margin-top: 0; }
+
+    .evento {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      transition: border-color .3s, box-shadow .3s;
+      animation: msgIn .35s ease;
+    }
+    .evento.nuevo {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px #3fb95033;
+    }
+
+    .evento-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nuevo-badge {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--green);
+      color: #000;
+      padding: 1px 6px;
+      border-radius: 3px;
+      letter-spacing: .06em;
+    }
+
+    .evento-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+    .tag.fecha  { color: var(--cyan); border-color: #00d4ff33; }
+    .tag.hora   { color: var(--blue); border-color: #58a6ff33; }
+    .tag.estado { color: var(--green); border-color: #3fb95033; }
+    .tag.cancelado { color: var(--red); border-color: #f8514933; }
+
+    .err-box {
+      background: #1a0d0d;
+      border: 1px solid #f8514933;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    /* ── Bottom bar ───────────────────────────────────────────────────── */
+    .bot-bar {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 5px 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 11px;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+    .bot-bar b { color: var(--text); }
+    #ts { margin-left: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="top-title">🤖 Monitor — Clientes Sintéticos</div>
+    <div class="badge" id="run-badge">
+      <span class="badge-dot"></span>
+      <span id="run-label">Esperando test...</span>
+    </div>
+    <div class="top-meta">
+      Persona: <b id="hdr-persona">—</b> &nbsp;|&nbsp;
+      Escenario: <b id="hdr-escenario">—</b>
+    </div>
+  </div>
+
+  <!-- Split panels -->
+  <div class="split">
+
+    <!-- LEFT: WhatsApp chat -->
+    <div class="wa-panel">
+
+      <div class="wa-header">
+        <div class="wa-avatar" id="wa-avatar">??</div>
+        <div class="wa-info">
+          <h4 id="wa-name">Esperando...</h4>
+          <small id="wa-status">sin actividad</small>
+        </div>
+        <div class="wa-count" id="wa-count">0 msgs</div>
+      </div>
+
+      <div class="wa-messages" id="wa-msgs">
+        <div class="wa-empty" id="chat-empty">
+          <div class="icon">💬</div>
+          <p>Iniciá un test para ver<br>el chat en tiempo real</p>
+        </div>
+      </div>
+
+      <div class="wa-input-bar">
+        <div class="wa-fake-input">Mensaje en curso...</div>
+        <span>🎤</span>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Agenda real -->
+    <div class="agenda-panel">
+
+      <div class="agenda-header">
+        <span>📅</span>
+        <span class="agenda-header-title">Agenda Real del Sistema</span>
+        <span class="agenda-header-sub" id="agenda-sub">0 eventos</span>
+      </div>
+
+      <div class="agenda-body" id="agenda-body">
+        <div class="agenda-empty" id="agenda-empty">
+          <div class="icon">📅</div>
+          <p>La agenda del cliente se<br>mostrará cuando inicie un test</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="bot-bar">
+    <span>Polling: <b>2s</b></span>
+    <span id="chat-status-bar">Chat: <b>—</b></span>
+    <span id="eventos-bar">Eventos: <b>0</b></span>
+    <span id="ts">Actualizado: <b id="ts-val">—</b></span>
+  </div>
+
+  <script>
+    const API = 'http://127.0.0.1:5000/api';
+    let prevMsgCount  = 0;
+    let eventosIds    = new Set();
+    let personaNombre = '';
+
+    // ── Chat ─────────────────────────────────────────────────────────
+    async function refreshChat() {
+      try {
+        const data = await fetchJSON(`${API}/chat`);
+        renderChat(data);
+      } catch (_) {}
+    }
+
+    function renderChat(data) {
+      const container = document.getElementById('wa-msgs');
+      const empty     = document.getElementById('chat-empty');
+      const msgs      = data.mensajes || [];
+
+      personaNombre = data.persona || 'Persona';
+
+      // Header del chat
+      document.getElementById('wa-name').textContent    = personaNombre;
+      document.getElementById('wa-status').textContent  = data.status || 'sin actividad';
+      document.getElementById('wa-count').textContent   = `${msgs.length} msgs`;
+      document.getElementById('chat-status-bar').innerHTML = `Chat: <b>${data.status || '—'}</b>`;
+
+      // Iniciales avatar
+      const initials = personaNombre.split(' ').slice(0,2).map(w => w[0]).join('').toUpperCase();
+      document.getElementById('wa-avatar').textContent = initials || '??';
+
+      if (msgs.length === 0) { empty.style.display = 'flex'; return; }
+      empty.style.display = 'none';
+
+      if (msgs.length === prevMsgCount) return;
+
+      // Render incremental (solo los nuevos)
+      const newMsgs = msgs.slice(prevMsgCount);
+      const frag = document.createDocumentFragment();
+
+      newMsgs.forEach(msg => {
+        const wrap = document.createElement('div');
+        wrap.className = `wa-msg ${msg.rol === 'persona' ? 'persona' : 'bot'}`;
+
+        const bwrap = document.createElement('div');
+        bwrap.className = 'wa-bubble-wrap';
+
+        const role = document.createElement('div');
+        role.className = 'wa-role';
+        role.textContent = msg.rol === 'persona' ? personaNombre : '🤖 Secretaria';
+
+        const bubble = document.createElement('div');
+        bubble.className = 'wa-bubble';
+        bubble.textContent = msg.texto;
+
+        const time = document.createElement('div');
+        time.className = 'wa-time';
+        time.textContent = new Date().toLocaleTimeString('es-AR', {hour:'2-digit', minute:'2-digit'});
+
+        bwrap.appendChild(role);
+        bwrap.appendChild(bubble);
+        bwrap.appendChild(time);
+        wrap.appendChild(bwrap);
+        frag.appendChild(wrap);
+      });
+
+      container.appendChild(frag);
+      container.scrollTop = container.scrollHeight;
+      prevMsgCount = msgs.length;
+    }
+
+    // ── Estado del test ───────────────────────────────────────────────
+    async function refreshEstado() {
+      try {
+        const data = await fetchJSON(`${API}/estado`);
+        const badge = document.getElementById('run-badge');
+        const label = document.getElementById('run-label');
+
+        if (data.activo) {
+          badge.className = 'badge on';
+          label.textContent = 'Test en curso';
+        } else {
+          badge.className = 'badge';
+          label.textContent = 'Esperando test...';
+        }
+        document.getElementById('hdr-persona').textContent   = data.persona_nombre  || '—';
+        document.getElementById('hdr-escenario').textContent = data.escenario_nombre || '—';
+      } catch (_) {}
+    }
+
+    // ── Agenda ────────────────────────────────────────────────────────
+    async function refreshAgenda() {
+      try {
+        const data = await fetchJSON(`${API}/agenda`);
+        renderAgenda(data);
+      } catch (_) {}
+    }
+
+    function renderAgenda(data) {
+      const body    = document.getElementById('agenda-body');
+      const empty   = document.getElementById('agenda-empty');
+      const eventos = data.eventos || [];
+
+      document.getElementById('agenda-sub').textContent = `${eventos.length} eventos`;
+      document.getElementById('eventos-bar').innerHTML  = `Eventos: <b>${eventos.length}</b>`;
+
+      if (!data.activo && eventos.length === 0) {
+        empty.style.display = 'flex';
+        return;
+      }
+
+      if (eventos.length === 0) {
+        empty.style.display = 'flex';
+        empty.innerHTML = `<div class="icon">📭</div>
+          <p>Agenda vacía<br><small>Esperando registros del bot...</small></p>`;
+        return;
+      }
+
+      empty.style.display = 'none';
+
+      // Detectar nuevos
+      const ahora = new Set(eventos.map(ev => ev.id || JSON.stringify(ev)));
+      const nuevos = new Set([...ahora].filter(id => !eventosIds.has(id)));
+      eventosIds = ahora;
+
+      // Agrupar por fecha
+      const grupos = {};
+      eventos.forEach(ev => {
+        const f = (ev.fecha_inicio || ev.fecha || '').substring(0,10) || 'Sin fecha';
+        if (!grupos[f]) grupos[f] = [];
+        grupos[f].push(ev);
+      });
+
+      const frag = document.createDocumentFragment();
+
+      if (data.error) {
+        const err = document.createElement('div');
+        err.className = 'err-box';
+        err.textContent = `⚠️ ${data.error}`;
+        frag.appendChild(err);
+      }
+
+      Object.entries(grupos).sort().forEach(([fecha, evs]) => {
+        const sec = document.createElement('div');
+        sec.className = 'agenda-day';
+        sec.textContent = formatFecha(fecha);
+        frag.appendChild(sec);
+
+        evs.forEach(ev => {
+          const id   = ev.id || JSON.stringify(ev);
+          const card = buildCard(ev, nuevos.has(id));
+          frag.appendChild(card);
+        });
+      });
+
+      while (body.lastChild && body.lastChild !== empty) body.removeChild(body.lastChild);
+      body.appendChild(frag);
+      if (nuevos.size > 0) body.scrollTop = body.scrollHeight;
+    }
+
+    function buildCard(ev, esNuevo) {
+      const card = document.createElement('div');
+      card.className = 'evento' + (esNuevo ? ' nuevo' : '');
+
+      const titleRow = document.createElement('div');
+      titleRow.className = 'evento-title';
+      titleRow.textContent = ev.titulo || ev.nombre || ev.descripcion || 'Evento';
+      if (esNuevo) {
+        const b = document.createElement('span');
+        b.className = 'nuevo-badge';
+        b.textContent = 'nuevo';
+        titleRow.appendChild(b);
+      }
+
+      const tags = document.createElement('div');
+      tags.className = 'evento-tags';
+
+      const fecha = (ev.fecha_inicio || ev.fecha || '').substring(0,10);
+      if (fecha) addTag(tags, 'fecha', '📅 ' + formatFecha(fecha));
+
+      const hora = extractHora(ev.fecha_inicio || ev.hora_inicio || ev.hora || '');
+      if (hora) addTag(tags, 'hora', '🕐 ' + hora);
+
+      const est = ev.estado || ev.status;
+      if (est) addTag(tags, 'estado' + (est === 'cancelado' ? ' cancelado' : ''), est);
+
+      card.appendChild(titleRow);
+      card.appendChild(tags);
+      return card;
+    }
+
+    // ── Helpers ───────────────────────────────────────────────────────
+    function addTag(parent, cls, text) {
+      const t = document.createElement('span');
+      t.className = 'tag ' + cls;
+      t.textContent = text;
+      parent.appendChild(t);
+    }
+
+    function formatFecha(iso) {
+      if (!iso || iso === 'Sin fecha') return iso;
+      try {
+        const d = new Date(iso + 'T00:00:00');
+        const hoy = new Date(); hoy.setHours(0,0,0,0);
+        const man = new Date(hoy); man.setDate(man.getDate()+1);
+        if (d.getTime() === hoy.getTime()) return '📌 Hoy';
+        if (d.getTime() === man.getTime()) return '📌 Mañana';
+        return d.toLocaleDateString('es-AR', {weekday:'short', day:'numeric', month:'short'});
+      } catch(_) { return iso; }
+    }
+
+    function extractHora(str) {
+      const m = (str||'').match(/(\d{2}:\d{2})/);
+      return m ? m[1] : null;
+    }
+
+    async function fetchJSON(url) {
+      const r = await fetch(url, {cache: 'no-store'});
+      return r.json();
+    }
+
+    // ── Polling loop ──────────────────────────────────────────────────
+    async function tick() {
+      await Promise.all([refreshChat(), refreshEstado(), refreshAgenda()]);
+      document.getElementById('ts-val').textContent =
+        new Date().toLocaleTimeString('es-AR');
+    }
+
+    tick();
+    setInterval(tick, 2000);
+  </script>
+</body>
+</html>

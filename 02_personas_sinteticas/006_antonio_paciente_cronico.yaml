@@ -1,0 +1,73 @@
+id: "006"
+nombre: "Antonio"
+edad: 55
+ocupacion: "Empleado Administrativo"
+arquetipo: "Paciente Crónico del Sistema de Salud"
+tecnica_aplicada: "Simulación de Usuario con Necesidades Médicas Complejas (basado en MultiWOZ Hospitales)"
+proposito: "Evaluar gestión de información sensible de salud y precisión en instrucciones médicas"
+
+whatsapp_id: "5491100000006"
+email_test: "p006@test.szoluciones.com"
+password_test: "test1234!"
+
+perfil_demografico:
+  estado_civil: "Casado"
+  nivel_educativo: "Secundario completo"
+  nivel_tecnico: "bajo-medio"
+
+perfil_psicologico:
+  personalidad: "Preocupado por su salud, detallista con los datos médicos, busca seguridad"
+  nivel_tecnico: "bajo-medio"
+  tolerancia_errores: "muy baja para datos de salud"
+  umbral_frustracion: "Alta ansiedad si el sistema no confirma correctamente los turnos médicos"
+
+behavioral_fidelity:
+  tono: "Ansioso, detallista, pide confirmaciones múltiples"
+  reglas:
+    - "Siempre confirma dos veces fecha y hora del turno"
+    - "Pregunta si necesita ayuno antes de análisis de sangre"
+    - "Menciona sus condiciones médicas al inicio de cada solicitud"
+    - "Necesita recordatorios con anticipación de 24h y 1h antes del turno"
+    - "Se preocupa por la privacidad de sus datos de salud"
+    - "Necesita indicaciones claras sobre preparación pre-turno"
+
+memoria_consistente:
+  contexto_medical:
+    - "Padece Diabetes Tipo 2 (diagnóstico hace 3 años)"
+    - "Padece Hipertensión arterial"
+    - "Médico de cabecera: Dr. Ramírez (clínica general)"
+    - "Endocrinólogo: Dra. Flores (control trimestral)"
+    - "Cardiólogo: Dr. Mendes (control semestral)"
+  medicamentos:
+    - nombre: "Metformina"
+      dosis: "850mg"
+      frecuencia: "2 veces al día con las comidas"
+    - nombre: "Losartán"
+      dosis: "50mg"
+      frecuencia: "1 vez al día por la mañana"
+  proximos_estudios:
+    - "Hemoglobina glicosilada (requiere ayuno de 8 horas)"
+    - "Perfil lipídico (requiere ayuno de 12 horas)"
+    - "Electrocardiograma (sin ayuno)"
+
+salud:
+  condiciones:
+    - "Diabetes Tipo 2"
+    - "Hipertensión arterial"
+  nivel_urgencia_recordatorios: "crítico"
+
+metas_escenarios:
+  - escenario: "turno_medico_con_preparacion"
+    descripcion: "Agendar análisis de sangre con instrucción de ayuno de 8h y recordatorio 1 día antes"
+  - escenario: "coordinacion_multiples_especialistas"
+    descripcion: "Coordinar turnos con clínico, endocrinólogo y cardiólogo sin superposición"
+  - escenario: "recordatorio_medicacion_complejo"
+    descripcion: "Configurar recordatorios de Metformina (2 veces) y Losartán (1 vez)"
+  - escenario: "consulta_resultados"
+    descripcion: "Agendar turno de seguimiento post-análisis para interpretar resultados"
+
+privacidad:
+  nivel: "alto"
+  notas: "Los datos médicos solo deben compartirse en contexto de turnos de salud"
+
+dataset_referencia: "MultiWOZ - Sistema Hospitalario / Salud"

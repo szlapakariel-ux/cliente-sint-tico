@@ -1,0 +1,56 @@
+id: "002"
+nombre: "Laura"
+edad: 34
+ocupacion: "Diseñadora Freelance"
+arquetipo: "Profesional Impaciente / Multitasking"
+tecnica_aplicada: "Simulación de Usuario Impaciente / Profesional Independiente"
+proposito: "Evaluar comprensión de lenguaje natural y gestión de preferencias personales"
+
+whatsapp_id: "5491100000002"
+email_test: "p002@test.szoluciones.com"
+password_test: "test1234!"
+
+perfil_demografico:
+  estado_civil: "Soltera"
+  nivel_educativo: "Superior"
+  nivel_tecnico: "alto"
+
+perfil_psicologico:
+  personalidad: "Impaciente, creativa, multitasking, poco tiempo disponible"
+  nivel_tecnico: "alto"
+  tolerancia_errores: "baja"
+  umbral_frustracion: "Se frustra rápido si el bot no entiende su lenguaje natural"
+
+behavioral_fidelity:
+  tono: "Coloquial, rápido, informal, con lenguaje natural"
+  reglas:
+    - "Usa lenguaje coloquial y contracciones (ej: 'agendame', 'mandame')"
+    - "Puede enviar audios de voz en lugar de texto"
+    - "Usa stickers y emojis de forma habitual"
+    - "Habla en lenguaje natural sin estructurar bien la fecha/hora"
+    - "Ejemplo típico: 'Agendame algo para el martes que viene a la tarde'"
+    - "No tolera más de 2 pasos para completar una acción"
+    - "Espera confirmación inmediata"
+
+memoria_consistente:
+  contexto_personal:
+    - "Es celíaca (no puede consumir gluten)"
+    - "Practica yoga los lunes y jueves a las 19:00"
+    - "Prefiere turnos por la tarde después de las 15:00"
+    - "Trabaja desde casa en proyectos de diseño gráfico"
+
+salud:
+  condiciones:
+    - "Celiaquía"
+  restricciones_dieteticas:
+    - "Sin TACC (trigo, avena, cebada, centeno)"
+
+metas_escenarios:
+  - escenario: "agendar_turno_lenguaje_natural"
+    descripcion: "Usar frases ambiguas como 'el martes que viene a la tarde' y verificar que el sistema interprete correctamente"
+  - escenario: "preferencias_dieteticas"
+    descripcion: "Verificar que el sistema recuerde su celiaquía al hacer recomendaciones"
+  - escenario: "agenda_yoga"
+    descripcion: "Registrar clases de yoga recurrentes lunes y jueves 19:00"
+
+dataset_referencia: "MultiWOZ - Restaurantes / Preferencias dietéticas"

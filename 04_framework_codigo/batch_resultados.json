@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-04-18T04:19:39.389248",
+  "total_tests": 2,
+  "exitosos": 0,
+  "duracion_segundos": 38.38731,
+  "tests": [
+    {
+      "persona_id": "002",
+      "escenario_id": "secretaria_agendar_turno_simple",
+      "resultado": "FAIL_CRITICO",
+      "motivo": "El bot declaró que agendó pero la agenda está VACÍA",
+      "exitoso": false,
+      "error": null
+    },
+    {
+      "persona_id": "001",
+      "escenario_id": "secretaria_agendar_turno_simple",
+      "resultado": "FAIL_CRITICO",
+      "motivo": "El bot declaró que agendó pero la agenda está VACÍA",
+      "exitoso": false,
+      "error": null
+    }
+  ]
+}

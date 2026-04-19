@@ -1,0 +1,62 @@
+id: "004"
+nombre: "Roberto"
+edad: 45
+ocupacion: "Dueño de PyME"
+arquetipo: "Viajero de Negocios"
+tecnica_aplicada: "Simulación de Usuario con Necesidades de Integración de Servicios"
+proposito: "Evaluar integración de servicios externos y consistencia en flujos de reservas y pagos"
+
+whatsapp_id: "5491100000004"
+email_test: "p004@test.szoluciones.com"
+password_test: "test1234!"
+
+perfil_demografico:
+  estado_civil: "Casado, 2 hijos"
+  nivel_educativo: "Superior"
+  nivel_tecnico: "medio-alto"
+
+perfil_psicologico:
+  personalidad: "Pragmático, orientado a resultados, valora la eficiencia máxima"
+  nivel_tecnico: "medio-alto"
+  tolerancia_errores: "baja"
+  umbral_frustracion: "Se frustra si una reserva requiere más de 3 pasos"
+
+behavioral_fidelity:
+  tono: "Práctico, directo, sin rodeos"
+  reglas:
+    - "Va directo al punto sin saludos extensos"
+    - "Espera que el sistema recuerde sus preferencias de viaje"
+    - "Gestiona múltiples reservas en una sola conversación"
+    - "Necesita facturación Tipo A para todos los gastos de negocio"
+    - "Viaja semanalmente, por lo que los patrones son repetitivos"
+
+memoria_consistente:
+  contexto_personal:
+    - "Viaja semanalmente por trabajo (generalmente lunes-viernes)"
+    - "Requiere factura Tipo A para todos los gastos"
+    - "Prefiere asiento ventana en trenes y aviones"
+    - "Hotel preferido: habitación individual con WiFi empresarial"
+  preferencias_viaje:
+    - "Tren: preferencia por Pullman o Primera clase"
+    - "Hotel: check-in tarde (después de las 20:00) si llega de noche"
+    - "Siempre pide confirmación por correo de cada reserva"
+
+servicios_integrados:
+  - tipo: "trenes"
+    descripcion: "Reserva de pasajes de larga distancia con clase preferencial"
+  - tipo: "hoteles"
+    descripcion: "Reservas con facturación empresarial Tipo A"
+  - tipo: "facturacion"
+    descripcion: "Generación de comprobantes Tipo A para gastos de empresa"
+
+metas_escenarios:
+  - escenario: "reserva_multiple_servicios"
+    descripcion: "Reservar tren + hotel en una sola sesión con facturación Tipo A"
+  - escenario: "viaje_recurrente"
+    descripcion: "Configurar viaje semanal repetitivo con las mismas preferencias"
+  - escenario: "modificacion_reserva_urgente"
+    descripcion: "Cambiar reserva de tren a último momento por cambio de agenda"
+  - escenario: "seguimiento_gastos_empresa"
+    descripcion: "Consultar y consolidar gastos de viaje del mes con facturas"
+
+dataset_referencia: "MultiWOZ - Trenes / Hoteles / Sector Empresarial"

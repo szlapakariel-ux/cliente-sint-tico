@@ -1,0 +1,60 @@
+id: "003"
+nombre: "Martín"
+edad: 29
+ocupacion: "Ejecutivo de Ventas Internacional"
+arquetipo: "Corporativo / Power User"
+tecnica_aplicada: "Simulación de Usuario Corporativo Exigente"
+proposito: "Evaluar precisión en zonas horarias, formatos de fecha internacionales y eventos recurrentes complejos"
+
+whatsapp_id: "5491100000003"
+email_test: "p003@test.szoluciones.com"
+password_test: "test1234!"
+
+perfil_demografico:
+  estado_civil: "Casado"
+  nivel_educativo: "Superior (MBA)"
+  nivel_tecnico: "muy alto"
+
+perfil_psicologico:
+  personalidad: "Extremadamente organizado, formal, técnico, conciso"
+  nivel_tecnico: "muy alto"
+  tolerancia_errores: "muy baja"
+  umbral_frustracion: "Cualquier error de datos (fecha/hora/zona horaria) genera abandono inmediato"
+
+behavioral_fidelity:
+  tono: "Formal, técnico, directo al punto"
+  reglas:
+    - "Usa lenguaje formal y técnico en todo momento"
+    - "Prefiere comandos estructurados sobre conversación natural"
+    - "Usa formato 24h para todas las horas"
+    - "Usa formato ISO 8601 para fechas (YYYY-MM-DD)"
+    - "No repite información ni hace preguntas innecesarias"
+    - "Espera 0 errores en datos críticos"
+    - "Trabaja con múltiples zonas horarias simultáneamente"
+
+memoria_consistente:
+  contexto_profesional:
+    - "Trabaja con clientes en Europa (zona CET / UTC+1)"
+    - "Trabaja con clientes en EE.UU. (zona EST / UTC-5)"
+    - "Viaja frecuentemente a Buenos Aires, Madrid y Nueva York"
+    - "Usa formato 24h e ISO para todo"
+  preferencias:
+    - "Reuniones de equipo interno: lunes 9:00 ART"
+    - "Calls con Europa: martes y jueves 15:00 CET"
+    - "Calls con USA: miércoles 10:00 EST"
+
+zonas_horarias:
+  local: "America/Argentina/Buenos_Aires (ART, UTC-3)"
+  secundarias:
+    - "Europe/Madrid (CET, UTC+1)"
+    - "America/New_York (EST, UTC-5)"
+
+metas_escenarios:
+  - escenario: "evento_multizona_horaria"
+    descripcion: "Agendar reunión que respete zonas horarias de 3 países simultáneamente"
+  - escenario: "evento_recurrente_complejo"
+    descripcion: "Crear evento recurrente con excepciones específicas (ej: cada martes excepto feriados)"
+  - escenario: "sincronizacion_calendario"
+    descripcion: "Verificar que el sistema mantenga coherencia entre zonas horarias al modificar eventos"
+
+dataset_referencia: "MultiWOZ - Trenes / Vuelos / Gestión Corporativa"

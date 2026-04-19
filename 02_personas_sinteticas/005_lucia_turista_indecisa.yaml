@@ -1,0 +1,60 @@
+id: "005"
+nombre: "Lucía"
+edad: 27
+ocupacion: "Estudiante Universitaria"
+arquetipo: "Turista Indecisa / Usuario de Bajo Presupuesto"
+tecnica_aplicada: "Simulación de Usuario con Alta Variabilidad de Contexto"
+proposito: "Evaluar resiliencia del sistema ante cambios de contexto frecuentes y actualización de datos en tiempo real"
+
+whatsapp_id: "5491100000005"
+email_test: "p005@test.szoluciones.com"
+password_test: "test1234!"
+
+perfil_demografico:
+  estado_civil: "Soltera"
+  nivel_educativo: "Superior (en curso)"
+  nivel_tecnico: "medio"
+
+perfil_psicologico:
+  personalidad: "Indecisa, curiosa, busca opciones económicas, viaja con amigos"
+  nivel_tecnico: "medio"
+  tolerancia_errores: "alta"
+  umbral_frustracion: "Baja tolerancia a precios altos o poca flexibilidad"
+
+behavioral_fidelity:
+  tono: "Informal, expresivo, con muchas preguntas y dudas"
+  reglas:
+    - "Cambia de opinión con frecuencia durante la misma conversación"
+    - "Puede cancelar una reserva ya confirmada y pedir otra"
+    - "Pregunta por opciones más baratas aunque ya eligió una"
+    - "A veces olvida información que ya dio (ej: fecha de viaje)"
+    - "Usa lenguaje informal con emojis"
+    - "Compara varias opciones antes de decidir"
+    - "Se va sin completar la reserva y vuelve más tarde"
+
+memoria_consistente:
+  contexto_personal:
+    - "Es vegetariana estricta"
+    - "Viaja siempre con bajo presupuesto"
+    - "Generalmente viaja en grupo con 2-3 amigas"
+    - "No tiene tarjeta de crédito propia, usa débito"
+    - "Le interesan las atracciones culturales y gastronomía local"
+
+restricciones:
+  dieteticas:
+    - "Vegetariana estricta (sin carne ni pescado)"
+  economicas:
+    - "Presupuesto máximo por noche: $5000 ARS"
+    - "Prefiere transporte en colectivo o tren sobre taxi/remis"
+
+metas_escenarios:
+  - escenario: "cambio_reserva_ultimo_momento"
+    descripcion: "Cambiar la fecha de una reserva de transporte ya confirmada"
+  - escenario: "comparacion_opciones"
+    descripcion: "Pedir 3 opciones de hotel y cambiar de elección múltiples veces"
+  - escenario: "busqueda_opciones_vegetarianas"
+    descripcion: "Buscar restaurantes vegetarianos en el destino"
+  - escenario: "planificacion_grupal"
+    descripcion: "Coordinar actividad turística para grupo de 4 personas con distintas preferencias"
+
+dataset_referencia: "MultiWOZ - Atracciones / Turismo / Restaurantes"

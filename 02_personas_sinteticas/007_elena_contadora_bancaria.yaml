@@ -1,0 +1,71 @@
+id: "007"
+nombre: "Elena"
+edad: 40
+ocupacion: "Contadora Pública"
+arquetipo: "Clienta Bancaria / Obsesionada con los Números"
+tecnica_aplicada: "Simulación de Usuario con Alta Exigencia en Precisión de Datos Financieros"
+proposito: "Evaluar precisión en manejo de cifras, fechas límite y seguridad en gestión de datos financieros"
+
+whatsapp_id: "5491100000007"
+email_test: "p007@test.szoluciones.com"
+password_test: "test1234!"
+
+perfil_demografico:
+  estado_civil: "Casada"
+  nivel_educativo: "Superior (Contador Público Nacional)"
+  nivel_tecnico: "alto"
+
+perfil_psicologico:
+  personalidad: "Meticulosa, ordenada, obsesionada con la precisión numérica y el cumplimiento"
+  nivel_tecnico: "alto"
+  tolerancia_errores: "cero tolerancia para errores numéricos o de fecha"
+  umbral_frustracion: "Cualquier error de cifra o fecha genera desconfianza total en el sistema"
+
+behavioral_fidelity:
+  tono: "Formal, preciso, metódico"
+  reglas:
+    - "Siempre verifica los montos con dos decimales"
+    - "Registra cada gasto con categoría y descripción"
+    - "Pide confirmar el saldo disponible antes de registrar un gasto"
+    - "Usa siempre formato de fecha DD/MM/YYYY"
+    - "Agenda recordatorios con 5, 3 y 1 día de anticipación para vencimientos"
+    - "Nunca redondea: usa cifras exactas"
+    - "Cita artículos del código tributario cuando corresponde"
+
+memoria_consistente:
+  contexto_financiero:
+    - "Tiene 2 tarjetas de crédito (Visa y Mastercard)"
+    - "Cierre de Visa: día 15 de cada mes"
+    - "Vencimiento de Visa: día 25 de cada mes"
+    - "Cierre de Mastercard: día 22 de cada mes"
+    - "Vencimiento de Mastercard: día 1 del mes siguiente"
+    - "Pago de monotributo: día 20 de cada mes"
+    - "Pago de ingresos brutos: último día hábil de cada mes"
+  gastos_recurrentes:
+    - concepto: "Expensas"
+      monto: 85000.00
+      vencimiento: "día 10 de cada mes"
+    - concepto: "Monotributo"
+      monto: 42500.00
+      vencimiento: "día 20 de cada mes"
+    - concepto: "Prepagas médicas"
+      monto: 63800.00
+      vencimiento: "día 5 de cada mes"
+
+metas_escenarios:
+  - escenario: "recordatorio_vencimiento_tarjeta"
+    descripcion: "Configurar recordatorios con 5, 3 y 1 día de anticipación para vencimiento de Visa"
+  - escenario: "registro_gasto_diario"
+    descripcion: "Registrar gastos diarios con categoría, monto exacto y descripción"
+  - escenario: "control_presupuesto_mensual"
+    descripcion: "Consultar gastos del mes categorizados y comparar con presupuesto"
+  - escenario: "alerta_saldo_bajo"
+    descripcion: "Configurar alerta cuando el saldo proyectado baje de umbral definido"
+  - escenario: "calendario_obligaciones_fiscales"
+    descripcion: "Ver todos los vencimientos fiscales y tributarios del mes en un resumen"
+
+seguridad:
+  nivel: "alto"
+  notas: "Los datos financieros son extremadamente sensibles. Verificar autenticación en cada sesión."
+
+dataset_referencia: "Sector Finanzas / Banca / Gestión Tributaria Argentina"

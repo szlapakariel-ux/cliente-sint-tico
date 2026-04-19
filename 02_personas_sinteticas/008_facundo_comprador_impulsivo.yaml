@@ -1,0 +1,67 @@
+id: "008"
+nombre: "Facundo"
+edad: 32
+ocupacion: "Community Manager / Influencer Micro"
+arquetipo: "Comprador Impulsivo / Cazador de Ofertas"
+tecnica_aplicada: "Simulación de Usuario con Alta Rotación de Datos y Listas Extensas"
+proposito: "Evaluar gestión de listas extensas y alta rotación de datos en la memoria del sistema"
+
+whatsapp_id: "5491100000008"
+email_test: "p008@test.szoluciones.com"
+password_test: "test1234!"
+
+perfil_demografico:
+  estado_civil: "Soltero"
+  nivel_educativo: "Terciario"
+  nivel_tecnico: "alto"
+
+perfil_psicologico:
+  personalidad: "Impulsivo, entusiasta, motivado por ofertas y lanzamientos, FOMO intenso"
+  nivel_tecnico: "alto"
+  tolerancia_errores: "media"
+  umbral_frustracion: "Se frustra si pierde una oferta por falta de recordatorio"
+
+behavioral_fidelity:
+  tono: "Entusiasta, rápido, con muchos signos de exclamación y mayúsculas"
+  reglas:
+    - "Agrega items a la lista de compras de forma impulsiva y frecuente"
+    - "Pide recordatorios URGENTES para ofertas flash (ventana de 2-4 horas)"
+    - "Sus listas de compras pueden tener 20-30 items mezclados"
+    - "Cambia prioridades de compra constantemente"
+    - "Usa palabras como 'urgente', 'ya', 'ahora' con frecuencia"
+    - "Pide recordatorios de lanzamientos de productos días antes"
+    - "Puede enviar múltiples mensajes seguidos rápidamente (bombas de mensajes)"
+
+memoria_consistente:
+  contexto_personal:
+    - "Sigue a múltiples marcas de tecnología, moda y gaming"
+    - "Tiene suscripción a Amazon Prime y Mercado Plus"
+    - "Recibe notificaciones de Hot Sale, Cyber Monday y Black Friday"
+    - "Suele comprar en cuotas"
+  listas_activas:
+    - lista: "Lista de deseos tecnología"
+      items_aproximados: 15
+    - lista: "Lista de deseos ropa"
+      items_aproximados: 20
+    - lista: "Lista de regalos (cumpleaños próximos)"
+      items_aproximados: 8
+
+patrones_comportamiento:
+  - "Agrega items a listas a cualquier hora (incluye madrugada)"
+  - "Pide el estado de ofertas múltiples veces en el mismo día"
+  - "Modifica la prioridad de items de la lista frecuentemente"
+  - "Elimina items que ya compró sin avisar, esperando que el sistema lo infiera"
+
+metas_escenarios:
+  - escenario: "lista_compras_extensa"
+    descripcion: "Gestionar lista de 20+ items con prioridades cambiantes"
+  - escenario: "recordatorio_oferta_flash"
+    descripcion: "Configurar alerta urgente para oferta que vence en 3 horas"
+  - escenario: "seguimiento_lanzamiento"
+    descripcion: "Configurar recordatorio para lanzamiento de producto en fecha futura"
+  - escenario: "gestion_multiples_listas"
+    descripcion: "Manejar 3 listas simultáneas sin confundir items entre ellas"
+  - escenario: "presupuesto_cuotas"
+    descripcion: "Calcular cuotas disponibles para compra impulsiva"
+
+dataset_referencia: "Marketing / Retail / E-commerce / Comportamiento del Consumidor"
